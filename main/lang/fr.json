@@ -1,0 +1,79 @@
+{
+  "lang": {
+    "title": "Self-Checkout",
+    "subtitle": "Choisissez votre langue"
+  },
+  "exitBar": {
+    "question": "Votre véhicule est-il positionné devant la barrière de sortie ?",
+    "subtext": "Assurez-vous d'être dans la bonne position avant de continuer.",
+    "yes": "Oui, je suis prêt",
+    "no": "Non, je reviendrai plus tard"
+  },
+  "keyBox": {
+    "warning": "Déposez votre clé jaune dans la boîte prévue à cet effet",
+    "done": "J'ai déposé ma clé dans la boîte"
+  },
+  "barNotice": {
+    "message": "La barrière de sortie se fermera automatiquement après 30 secondes",
+    "proceed": "Procéder au check-out"
+  },
+  "gate": {
+    "seconds": "seconde|secondes",
+    "opening": "Ouverture de la barrière…",
+    "error": "La barrière n'a pas pu être ouverte. Veuillez vous rendre à la réception."
+  },
+  "match": {
+    "title": "Entrez vos informations",
+    "subtitle": "Saisissez votre plaque d'immatriculation et le numéro de clé pour trouver votre enregistrement.",
+    "plateLabel": "Plaque d'immatriculation",
+    "keyLabel": "Numéro de clé",
+    "search": "Rechercher",
+    "searching": "Recherche en cours…",
+    "errorPlateEmpty": "Veuillez saisir votre plaque d'immatriculation.",
+    "errorPlateInvalid": "La plaque ne peut contenir que des lettres et des chiffres.",
+    "errorKeyEmpty": "Veuillez saisir votre numéro de clé.",
+    "errorKeyInvalid": "Le numéro de clé ne peut contenir que des chiffres.",
+    "resultTitle": "Correspondance trouvée !",
+    "resultSubtitle": "Veuillez vérifier vos informations.",
+    "back": "Retour",
+    "confirm": "Confirmer",
+    "ok": "OK",
+    "continue": "Continuer",
+    "nomatchTitle": "Aucune correspondance trouvée",
+    "nomatchBody": "Aucun enregistrement actif ne correspond à cette plaque et ce numéro de clé. Veuillez vérifier vos informations ou contacter la réception.",
+    "errorTitle": "Service indisponible",
+    "errorBody": "La borne ne parvient pas à joindre le système pour le moment. Veuillez vous rendre à la réception.",
+    "redirecting": "Redirection dans",
+    "retry": "Réessayer",
+    "infoName": "Nom",
+    "infoPlate": "Plaque",
+    "infoKey": "Numéro de clé",
+    "infoPitch": "Emplacement",
+    "infoArrival": "Arrivée",
+    "infoDeparture": "Départ",
+    "infoGuests": "Personnes",
+    "infoCategory": "Catégorie",
+    "infoElectricity": "Électricité",
+    "infoHasCar": "Voiture/remorque extra",
+    "infoDuration": "Durée du séjour",
+    "billStay": "Séjour",
+    "billCar": "Voiture/remorque extra",
+    "billPower": "Électricité",
+    "billBase": "Tarif de base",
+    "billExtra": "Heures supplémentaires",
+    "unitDay": "jour|jours",
+    "unitHour": "heure|heures",
+    "unitMinute": "minute|minutes",
+    "infoTotal": "Total de la note",
+    "infoPaid": "Déjà payé",
+    "infoDue": "Reste à payer",
+    "payAlert": "Un montant reste à régler. Veuillez vous rendre à la réception pour régler votre note.",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "inactivity": {
+    "warning": "Êtes-vous toujours là ?",
+    "body": "La session sera réinitialisée dans quelques secondes.",
+    "continue": "Continuer"
+  }
+}

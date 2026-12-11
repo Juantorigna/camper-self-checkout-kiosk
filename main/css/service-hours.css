@@ -1,0 +1,72 @@
+/*
+ * service-hours.css — the night-time layer (shared by every screen except the gate).
+ * The markup is built by KioskUtils in utils.js (section "SERVICE HOURS"); this file only styles it.
+ *
+ * Two looks of the same layer:
+ *   .service-overlay                 pure black: 20:00-08:00, nothing visible until a touch
+ *   .service-overlay.service-overlay--lit   navy backdrop: 08:00-08:30 and 19:45-20:00, card always shown
+ *
+ * Both are fully opaque, so nothing of the page underneath can be read. Colours use the page's own
+ * tokens with fallbacks (same approach as connection.css). Sizes follow the "all five languages"
+ * variant of the connection card so the whole card fits the shortest supported screen (834x1194).
+ */
+
+.service-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;                      /* above the connection card (1000) and the inactivity overlay (900) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  touch-action: none;                 /* a finger on the black screen is only a "touch", never a scroll */
+}
+
+.service-overlay--lit {
+  background: var(--navy, #0b132b);
+}
+
+/* Without this rule the display:flex above would win over the `hidden` attribute. */
+.service-overlay[hidden],
+.service-card[hidden] {
+  display: none !important;
+}
+
+.service-card {
+  width: 90%;
+  max-width: 620px;
+  padding: 32px 40px;
+  text-align: center;
+  background: var(--white, #fff);
+  border-radius: var(--radius-lg, 24px);
+  box-shadow: var(--shadow-lg, 0 8px 40px rgba(0, 0, 0, 0.16));
+}
+
+/* "08:30 – 19:45", big. */
+.service-range {
+  margin-bottom: 18px;
+  font-family: var(--font-display, serif);
+  font-size: 56px;
+  line-height: 1.1;
+  color: var(--navy, #0b132b);
+}
+
+.service-block + .service-block {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--tint-dark, #dddee1);
+}
+
+.service-title {
+  margin-bottom: 4px;
+  font-family: var(--font-display, serif);
+  font-size: 26px;
+  color: var(--navy, #0b132b);
+}
+
+.service-body {
+  font-family: var(--font-body, sans-serif);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--navy-soft, #545a6b);
+}

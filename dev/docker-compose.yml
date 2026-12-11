@@ -1,0 +1,11 @@
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_USER: kiosk
+      MARIADB_PASSWORD: kiosk
+      MARIADB_DATABASE: selfcheckout_dev
+    ports: ["127.0.0.1:3307:3306"]
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro

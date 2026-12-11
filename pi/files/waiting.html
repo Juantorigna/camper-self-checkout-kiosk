@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--
+  waiting.html — page the kiosk shows while the server cannot be reached.
+
+  INSTALLED AT:  /usr/local/share/selfcheckout/waiting.html  (by pi/install-kiosk.sh)
+  OPENED BY:     /usr/local/bin/kiosk-browser, as
+                 file:///usr/local/share/selfcheckout/waiting.html?next=<KIOSK_URL>
+                 when the server does not answer at start-up.
+
+  WHY A LOCAL FILE: the normal pages come from the server. When the server is
+  down, the only page Chromium can still open is one stored on the Pi itself.
+  So this file must be self-contained: no fonts, images, CSS or JS from outside
+  (they would come from the server that is down).
+
+  WHAT IT DOES:
+    1. shows the same "connection problem" card as main/js/utils.js, in all
+       five languages (texts copied from CONNECTION_TEXT there: keep them equal);
+    2. every 3 s asks the server "are you there?" (a fetch to the ?next= URL);
+    3. as soon as the server answers, replaces itself with the kiosk page.
+-->
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <!--
+    Content-Security-Policy: what this page is allowed to load or run.
+      default-src 'none'          nothing unless listed below
+      style-src / script-src 'unsafe-inline'   the <style> and <script> in THIS file
+                                  (a local file has no server to load them from)
+      connect-src http: https:    fetch() may reach a web server (the kiosk server)
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none';
+                 style-src 'unsafe-inline';
+                 script-src 'unsafe-inline';
+                 connect-src http: https:;
+                 form-action 'none';
+                 base-uri 'none';">
+  <meta name="referrer" content="no-referrer">
+  <title>Self-Checkout — connection</title>
+  <style>
+    /* Same look as main/css/connection.css, "multi" variant (five languages).
+       System fonts only: DejaVu is installed by install-kiosk.sh. */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      overscroll-behavior: none;         /* no swipe-back gesture, as on every page */
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b132b;               /* navy, like the real card's overlay */
+      font-family: "DejaVu Sans", sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 620px;
+      padding: 36px 40px;
+      text-align: center;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.16);
+    }
+
+    .icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #f9e9e7;
+      color: #c0392b;
+      font-family: "DejaVu Serif", serif;
+      font-size: 44px;
+      line-height: 72px;
+    }
+
+    .block + .block {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #dddee1;
+    }
+
+    .title {
+      margin-bottom: 4px;
+      font-family: "DejaVu Serif", serif;
+      font-size: 28px;
+      color: #0b132b;
+    }
+
+    .body {
+      font-size: 19px;
+      line-height: 1.4;
+      color: #545a6b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="alertdialog" aria-modal="true">
+    <div class="icon" aria-hidden="true">!</div>
+    <div id="texts"></div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* Copied from CONNECTION_TEXT in main/js/utils.js. Keep the two equal. */
+    var TEXT = {
+      it: ['Problema di connessione',
+           'Il chiosco ha perso il collegamento con il sistema. Rivolgiti alla reception per assistenza.'],
+      en: ['Connection problem',
+           'The kiosk has lost its connection to the system. Please go to the reception for help.'],
+      fr: ['Problème de connexion',
+           'La borne a perdu la connexion avec le système. Veuillez vous rendre à la réception pour obtenir de l\'aide.'],
+      de: ['Verbindungsproblem',
+           'Der Kiosk hat die Verbindung zum System verloren. Bitte wenden Sie sich an die Rezeption.'],
+      es: ['Problema de conexión',
+           'El quiosco ha perdido la conexión con el sistema. Por favor, acuda a la recepción para recibir ayuda.']
+    };
+
+    var CHECK_EVERY_MS   = 3000;   /* same rhythm as the connection monitor        */
+    var CHECK_TIMEOUT_MS = 3000;   /* a check that takes longer counts as "down"   */
+
+    /* ── 1. Draw the five language blocks (textContent only, never innerHTML) ── */
+    var box = document.getElementById('texts');
+    Object.keys(TEXT).forEach(function (code) {
+      var block = document.createElement('div');
+      block.className = 'block';
+      block.setAttribute('lang', code);
+      var title = document.createElement('p');
+      title.className = 'title';
+      title.textContent = TEXT[code][0];
+      var body = document.createElement('p');
+      body.className = 'body';
+      body.textContent = TEXT[code][1];
+      block.appendChild(title);
+      block.appendChild(body);
+      box.appendChild(block);
+    });
+
+    /* ── 2. Read the kiosk URL from ?next= ─────────────────────────────────────
+       Only http(s) addresses are accepted, so a malformed or hostile value
+       (e.g. "javascript:...") can never be opened. Without a valid ?next= the
+       page just keeps showing the card. */
+    var next = new URLSearchParams(location.search).get('next') || '';
+    var target = null;
+    try {
+      var url = new URL(next);
+      if (url.protocol === 'http:' || url.protocol === 'https:') { target = url.href; }
+    } catch (_) { /* not a URL: target stays null */ }
+
+    /* ── 3. Ask the server, again and again, until it answers ──────────────────
+       mode 'no-cors': this page is a file, the server is a web site, so the
+       browser would normally refuse to let the page READ the answer (CORS).
+       We do not need to read it: with 'no-cors' fetch() succeeds when ANY HTTP
+       answer arrives, and fails only when nothing answers (connection refused,
+       dropped packets, timeout). That is exactly the question "is it up?". */
+    async function check() {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, CHECK_TIMEOUT_MS);
+      try {
+        await fetch(target, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+        return true;
+      } catch (_) {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function loop() {
+      if (await check()) {
+        /* replace(), not assign(): the waiting page leaves no "back" entry. */
+        location.replace(target);
+        return;
+      }
+      setTimeout(loop, CHECK_EVERY_MS);
+    }
+
+    if (target) { loop(); }
+  </script>
+</body>
+</html>

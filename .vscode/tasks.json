@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Kiosk: start server",
+      "type": "shell",
+      "command": "php -S 0.0.0.0:8000 -t \"${workspaceFolder}\" \"${workspaceFolder}/dev/router.php\"",
+      "options": { "env": { "DB_ENV_PATH": "${workspaceFolder}/dev/db.env" } },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": { "activeOnStart": true, "beginsPattern": "Development Server", "endsPattern": "Press Ctrl-C" }
+      },
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "Kiosk: API smoke test",
+      "type": "shell",
+      "command": "bash dev/test-api.sh"
+    }
+  ]
+}

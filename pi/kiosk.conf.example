@@ -1,0 +1,46 @@
+# kiosk.conf — settings for the Raspberry Pi kiosk.
+#
+# WHERE IT LIVES ON THE PI:  /etc/selfcheckout/kiosk.conf
+#   install-kiosk.sh copies this example there the first time (it never
+#   overwrites a file you already edited).
+#
+# WHO READS IT:  /usr/local/bin/kiosk-browser, every time the browser starts.
+#   After editing:  sudo reboot
+#   After changing the HOST in KIOSK_URL: also re-run  sudo ./pi/install-kiosk.sh
+#   (the browser only allows pages from that host, see files/chromium-policy.json).
+#
+# FORMAT:  NAME=value, no spaces around "=". Lines starting with # are comments.
+# This file is read by bash ("source"), so it must stay valid shell syntax.
+
+# Page Chromium opens at start-up and after every crash.
+#   TARGET SETUP: always the Pi's own local proxy (pi/install-proxy.sh), which
+#   forwards to KIOSK_UPSTREAM below and adds the device secret. The same value
+#   is right whether the server is your PC or the hosting; only KIOSK_UPSTREAM
+#   changes. Server on the Pi itself (pi/install-server.sh) uses it as well.
+KIOSK_URL=http://localhost/main/html/checkout.html
+#   Without the proxy (old first test, no device secret possible): the server
+#   directly, e.g. your PC (php -S 0.0.0.0:8000 ...; `ipconfig` shows its IP):
+# KIOSK_URL=http://192.168.1.10:8000/main/html/checkout.html
+
+# The server the local proxy forwards to (read by pi/install-proxy.sh; re-run it
+# after changing this line). It MUST end with "/". Plain http:// for the PC on
+# the LAN; at go-live the hosting over https:// (its certificate is then checked
+# against the Pi's list of trusted authorities and the connection is refused if
+# it does not verify).
+KIOSK_UPSTREAM=http://192.168.1.10:8000/
+# KIOSK_UPSTREAM=https://kiosk.example.com/SelfCheckout/
+
+# Screen rotation: normal | 90 | 180 | 270.
+#   The screens are designed for portrait. 90 and 270 are the two portrait
+#   positions; if the picture is upside down, swap 90 <-> 270.
+KIOSK_ROTATION=90
+
+# Which HDMI connector the screen is plugged into.
+#   HDMI-A-1 = port "HDMI0", the micro-HDMI next to the USB-C power socket.
+#   HDMI-A-2 = port "HDMI1".
+KIOSK_OUTPUT=HDMI-A-1
+
+# Zoom factor. The panel is 1080 px wide in portrait; 1080 / 1.35 = 800,
+# the CSS width every screen was designed and tested for (800x1280 tablet).
+# The height becomes 1920 / 1.35 = 1422 CSS px (tested: nothing overflows).
+KIOSK_SCALE=1.35

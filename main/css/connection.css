@@ -1,0 +1,90 @@
+/*
+ * connection.css — full-screen "connection problem" card (shared by every screen
+ * except the gate). The markup is built by KioskUtils in utils.js, so this file
+ * only styles it. Colours use the page's own tokens (--navy, --white …), with
+ * fallbacks in case a page does not define them.
+ *
+ * The overlay is fully opaque on purpose: while the card is up, nothing of the
+ * guest's data underneath (plate, name, bill) can be read from the screen.
+ */
+
+.connection-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;                      /* above the inactivity overlay (900) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy, #0b132b);
+}
+
+.connection-overlay[hidden] {
+  display: none !important;
+}
+
+.connection-card {
+  width: 90%;
+  max-width: 620px;
+  padding: 56px 48px;
+  text-align: center;
+  background: var(--white, #fff);
+  border-radius: var(--radius-lg, 24px);
+  box-shadow: var(--shadow-lg, 0 8px 40px rgba(0, 0, 0, 0.16));
+}
+
+.connection-icon {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 28px;
+  border-radius: 50%;
+  background: #f9e9e7;
+  color: var(--red, #c0392b);
+  font-family: var(--font-display, serif);
+  font-size: 60px;
+  line-height: 96px;
+}
+
+.connection-title {
+  margin-bottom: 16px;
+  font-family: var(--font-display, serif);
+  font-size: 40px;
+  color: var(--navy, #0b132b);
+}
+
+.connection-body {
+  font-family: var(--font-body, sans-serif);
+  font-size: 24px;
+  line-height: 1.6;
+  color: var(--navy-soft, #545a6b);
+}
+
+/* ── Screen 1: the same message in all five languages ───────────────────────
+   Smaller type and a divider between the blocks, so the whole card fits the
+   shortest supported screen (834x1194 CSS px). */
+.connection-overlay--multi .connection-card {
+  padding: 36px 40px;
+}
+
+.connection-overlay--multi .connection-icon {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  font-size: 44px;
+  line-height: 72px;
+}
+
+.connection-overlay--multi .connection-block + .connection-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tint-dark, #dddee1);
+}
+
+.connection-overlay--multi .connection-title {
+  margin-bottom: 4px;
+  font-size: 28px;
+}
+
+.connection-overlay--multi .connection-body {
+  font-size: 19px;
+  line-height: 1.4;
+}

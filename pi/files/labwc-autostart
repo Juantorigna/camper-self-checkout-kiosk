@@ -1,0 +1,4 @@
+# ~/.config/labwc/autostart — run by labwc once, after it has started.
+# The "&" puts the command in the background; without it labwc would wait for
+# a script that never ends (kiosk-browser loops forever).
+/usr/local/bin/kiosk-browser &

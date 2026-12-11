@@ -1,0 +1,276 @@
+/* ══════════════════════════════════════════════
+   Camper Area — Self-Checkout Kiosk
+   gate.css — barrier opening + 30-second countdown (last screen)
+
+   Target device: 11" tablet held in PORTRAIT
+   (~800×1280 CSS px; iPad Pro 11" is 834×1194).
+   ══════════════════════════════════════════════ */
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Design tokens (identical to the other screens) ── */
+:root {
+  /* Brand palette: navy (primary), gold (secondary), white.
+     The tints are navy mixed into white, written as opaque hex values so
+     they look the same wherever they are layered. */
+  --navy:         #0b132b;
+  --gold:         #ffdf00;
+  --white:        #fff;
+  --navy-soft:    #545a6b;  /* 70 % navy: secondary text */
+  --tint:         #f0f1f2;  /*  6 % navy: page and field backgrounds */
+  --tint-dark:    #dddee1;  /* 14 % navy: borders, inactive dots */
+  --red:          #c0392b;
+  --red-light:    #f9ebea;
+  --radius-md:    16px;
+  --radius-lg:    24px;
+  --font-body:    "DM Sans", sans-serif;
+  --font-display: "DM Serif Display", serif;
+}
+
+/* ── Global ── */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;       /* no swipe-back / pull-to-refresh at the page edge */
+  font-family: var(--font-body);
+  background: var(--tint);
+  color: var(--navy);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ══════════════════════════════════════════════
+   PAGE WRAPPER
+   One vertical column: header → countdown → dots.
+   justify-content:center splits spare height above and below.
+   ══════════════════════════════════════════════ */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px 40px 48px;
+  gap: clamp(40px, 6vh, 80px);
+  position: relative;
+  background: linear-gradient(175deg, var(--white) 0%, var(--tint) 100%);
+  animation: fadeIn 0.35s ease-out both;
+}
+
+/* ══════════════════════════════════════════════
+   COMPACT HEADER
+   ══════════════════════════════════════════════ */
+.kiosk-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: fadeDown 0.45s ease-out both;
+}
+
+/* The logo is a wide badge (200x137 source): only the HEIGHT is fixed and
+   width:auto keeps its proportions. */
+.kiosk-logo {
+  display: block;
+  height: 72px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.kiosk-name {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.kiosk-name small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--navy-soft);
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════════════
+   COUNTDOWN
+   --ring-size is the single source of truth for the ring's width and
+   height. The number's font size is derived from it, so the digits always
+   fit inside the ring whatever the screen size.
+   min() picks the smallest of: 78 % of the screen width, 52 % of the
+   screen height, 560 px.
+   ══════════════════════════════════════════════ */
+.countdown {
+  --ring-size: min(78vw, 52vh, 560px);
+
+  position: relative;                /* anchor for the absolutely-placed readout */
+  width: var(--ring-size);
+  height: var(--ring-size);
+  flex-shrink: 0;
+  animation: fadeUp 0.45s 0.1s ease-out both;
+}
+
+/* The SVG fills the box. */
+.countdown-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Thin track under the arc (navy at low opacity → readable on the light page). */
+.ring-track {
+  fill: none;
+  stroke: rgba(11, 19, 43, 0.15);
+  stroke-width: 4;
+}
+
+/*
+  The arc is the same circle drawn thick, in solid navy (its stroke is set in gate.html).
+  rotate(-90deg) around the centre moves the start point from 3 o'clock
+  to 12 o'clock. stroke-dasharray / stroke-dashoffset are set by gate.js
+  every frame; this is what makes the arc shrink.
+*/
+.ring-arc {
+  fill: none;
+  stroke-width: 18;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Number + unit, stacked and centred over the ring. */
+.countdown-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--ring-size) * 0.02);
+}
+
+.countdown-number {
+  font-family: var(--font-body);
+  font-size: calc(var(--ring-size) * 0.36);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;   /* every digit the same width → no jitter */
+}
+
+.countdown-unit {
+  font-size: calc(var(--ring-size) * 0.055);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy-soft);
+}
+
+/* ══════════════════════════════════════════════
+   STATUS LINE
+   visibility:hidden (not display:none) keeps its space, so the ring does
+   not jump when the line disappears.
+   ══════════════════════════════════════════════ */
+.gate-status {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--navy-soft);
+  text-align: center;
+  min-height: 1.3em;
+  animation: fadeUp 0.45s 0.15s ease-out both;
+}
+
+.gate-status.is-hidden {
+  visibility: hidden;
+}
+
+/* ══════════════════════════════════════════════
+   FAILURE CARD  (red, same family as the "balance due" alert)
+   ══════════════════════════════════════════════ */
+.gate-error {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 720px;
+  width: 100%;
+  padding: 40px 44px;
+  border-radius: var(--radius-lg);
+  background: var(--red-light);
+  border: 3px solid var(--red);
+  color: var(--red);
+  animation: fadeUp 0.45s ease-out both;
+}
+
+.gate-error[hidden] {
+  display: none;
+}
+
+.gate-error-icon {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+}
+
+.gate-error-text {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* ══════════════════════════════════════════════
+   STEP DOTS
+   ══════════════════════════════════════════════ */
+.step-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  animation: fadeUp 0.45s 0.2s ease-out both;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tint-dark);
+}
+
+.step-dot.active {
+  width: 36px;
+  border-radius: 6px;
+  background: var(--navy);
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

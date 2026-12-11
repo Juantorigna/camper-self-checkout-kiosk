@@ -1,0 +1,251 @@
+/* ══════════════════════════════════════════════
+   Camper Area — Self-Checkout Kiosk
+   checkout.css — Screen 1: Language selection
+
+   Target device: 11" tablet held in PORTRAIT
+   (~800×1280 CSS px; iPad Pro 11" is 834×1194).
+   ══════════════════════════════════════════════ */
+
+/* ── Reset ── */
+/* Same reset as the other screens. box-sizing:border-box makes
+   width/height include padding and border, so the sizes below add up. */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Design tokens ── */
+:root {
+  /* Brand palette: navy (primary), gold (secondary), white.
+     The tints are navy mixed into white, written as opaque hex values so
+     they look the same wherever they are layered. */
+  --navy: #0b132b;
+  --gold: #ffdf00;
+  --white: #fff;
+  --navy-soft: #545a6b;     /* 70 % navy: secondary text */
+  --tint: #f0f1f2;          /*  6 % navy: page and field backgrounds */
+  --tint-dark: #dddee1;     /* 14 % navy: borders, inactive dots */
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --font-body: "DM Sans", sans-serif;
+  --font-display: "DM Serif Display", serif;
+}
+
+/* ── Global ── */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;       /* no swipe-back / pull-to-refresh at the page edge */
+  font-family: var(--font-body);
+  background: var(--tint);
+  color: var(--navy);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ── Screen base ── */
+.screen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 48px 96px; /* bottom room for the footer hint */
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ══════════════════════════════════════════════
+   SCREEN 1 — Language selection
+   ══════════════════════════════════════════════ */
+.screen--lang {
+  background: linear-gradient(175deg, var(--white) 0%, var(--tint) 100%);
+}
+
+/* Decorative pine silhouettes */
+.screen--lang::before,
+.screen--lang::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 220px;
+  height: 320px;
+  opacity: 0.06;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: bottom center;
+  pointer-events: none;
+}
+
+.screen--lang::before {
+  left: 24px;
+  background-image: url("../img/tree-left.svg");
+}
+
+.screen--lang::after {
+  right: 32px;
+  width: 160px;
+  height: 260px;
+  background-image: url("../img/tree-right.svg");
+}
+
+/* ── Header ── */
+.kiosk-header {
+  text-align: center;
+  /* vh = 1% of the viewport height: the gap grows on taller tablets */
+  margin-bottom: clamp(32px, 5vh, 64px);
+  animation: fadeDown 0.6s ease-out both;
+}
+
+/* The logo is a wide badge (200x137 source): only the HEIGHT is fixed and
+   width:auto keeps its proportions. */
+.kiosk-logo {
+  display: block;
+  height: 120px;
+  width: auto;
+  margin: 0 auto 24px;
+}
+
+.kiosk-title {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.kiosk-subtitle {
+  font-size: 22px;
+  color: var(--navy-soft);
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+/* ── Language list ── */
+/* Portrait is narrow and tall: five buttons stacked in ONE column use the
+   height instead of wrapping into an uneven 4+1 grid.
+   The column is at most 640px wide and never touches the screen edges. */
+.lang-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 640px;
+  animation: fadeUp 0.6s 0.15s ease-out both;
+}
+
+.lang-btn {
+  display: flex;
+  flex-direction: row; /* flag on the left, name next to it */
+  align-items: center;
+  justify-content: flex-start;
+  gap: 32px;
+  width: 100%;
+  /* Between 96px and 132px depending on tablet height; always a big target */
+  height: clamp(96px, 10.5vh, 132px);
+  padding: 0 40px;
+  border: 3px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.lang-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 21px;
+  opacity: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 223, 0, 0.25) 0%,
+    transparent 70%
+  );
+  transition: opacity 0.2s ease;
+}
+
+.lang-btn:hover::after,
+.lang-btn:active::after {
+  opacity: 1;
+}
+
+.lang-btn:active {
+  transform: scale(0.98);
+  border-color: var(--gold);
+  box-shadow: 0 2px 12px rgba(255, 223, 0, 0.55);
+}
+
+.lang-flag {
+  width: 96px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.lang-flag svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lang-label {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+}
+
+/* ── Footer hint ── */
+.screen-hint {
+  position: absolute;
+  bottom: 40px;
+  font-size: 20px;
+  color: var(--navy-soft);
+  animation: fadeUp 0.6s 0.3s ease-out both;
+}
+
+/* ── Keyframes ── */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

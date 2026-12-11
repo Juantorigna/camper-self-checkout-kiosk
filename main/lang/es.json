@@ -1,0 +1,79 @@
+{
+  "lang": {
+    "title": "Self-Checkout",
+    "subtitle": "Elige tu idioma"
+  },
+  "exitBar": {
+    "question": "¿Su vehículo está posicionado frente a la barrera de salida?",
+    "subtext": "Asegúrese de estar en la posición correcta antes de continuar.",
+    "yes": "Sí, estoy listo",
+    "no": "No, volveré más tarde"
+  },
+  "keyBox": {
+    "warning": "Deposite su llave amarilla en la caja designada",
+    "done": "He puesto mi llave en la caja"
+  },
+  "barNotice": {
+    "message": "La barrera de salida se cerrará automáticamente después de 30 segundos",
+    "proceed": "Continuar con el check-out"
+  },
+  "gate": {
+    "seconds": "segundo|segundos",
+    "opening": "Abriendo la barrera…",
+    "error": "No se pudo abrir la barrera. Por favor, acuda a la recepción."
+  },
+  "match": {
+    "title": "Ingrese sus datos",
+    "subtitle": "Escriba su matrícula y el número de llave para buscar su registro.",
+    "plateLabel": "Matrícula",
+    "keyLabel": "Número de llave",
+    "search": "Buscar",
+    "searching": "Buscando…",
+    "errorPlateEmpty": "Ingrese su matrícula.",
+    "errorPlateInvalid": "La matrícula solo puede contener letras y números.",
+    "errorKeyEmpty": "Ingrese el número de llave.",
+    "errorKeyInvalid": "El número de llave solo puede contener dígitos.",
+    "resultTitle": "¡Coincidencia encontrada!",
+    "resultSubtitle": "Verifique sus datos.",
+    "back": "Atrás",
+    "confirm": "Confirmar",
+    "ok": "OK",
+    "continue": "Continuar",
+    "nomatchTitle": "Sin coincidencia",
+    "nomatchBody": "No hay ningún registro activo que coincida con esta matrícula y número de llave. Verifique sus datos o contacte la recepción.",
+    "errorTitle": "Servicio no disponible",
+    "errorBody": "El quiosco no puede conectarse con el sistema en este momento. Por favor, acuda a la recepción.",
+    "redirecting": "Redirigiendo en",
+    "retry": "Intentar de nuevo",
+    "infoName": "Nombre",
+    "infoPlate": "Matrícula",
+    "infoKey": "Número de llave",
+    "infoPitch": "Parcela",
+    "infoArrival": "Llegada",
+    "infoDeparture": "Salida",
+    "infoGuests": "Huéspedes",
+    "infoCategory": "Categoría",
+    "infoElectricity": "Electricidad",
+    "infoHasCar": "Coche/remolque extra",
+    "infoDuration": "Duración de la estancia",
+    "billStay": "Estancia",
+    "billCar": "Coche/remolque extra",
+    "billPower": "Electricidad",
+    "billBase": "Tarifa base",
+    "billExtra": "Horas extra",
+    "unitDay": "día|días",
+    "unitHour": "hora|horas",
+    "unitMinute": "minuto|minutos",
+    "infoTotal": "Total de la cuenta",
+    "infoPaid": "Ya pagado",
+    "infoDue": "Pendiente de pago",
+    "payAlert": "Tiene un importe pendiente. Diríjase a la recepción para abonar su cuenta.",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "inactivity": {
+    "warning": "¿Sigue ahí?",
+    "body": "La sesión se restablecerá en unos segundos.",
+    "continue": "Continuar"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "lang": {
+    "title": "Self-Checkout",
+    "subtitle": "Sprache auswählen"
+  },
+  "exitBar": {
+    "question": "Steht Ihr Fahrzeug vor der Ausfahrtsschranke?",
+    "subtext": "Bitte stellen Sie sicher, dass Sie in der richtigen Position sind, bevor Sie fortfahren.",
+    "yes": "Ja, ich bin bereit",
+    "no": "Nein, ich komme später wieder"
+  },
+  "keyBox": {
+    "warning": "Legen Sie Ihren gelben Schlüssel in die dafür vorgesehene Box",
+    "done": "Ich habe meinen Schlüssel in die Box gelegt"
+  },
+  "barNotice": {
+    "message": "Die Ausfahrtsschranke schließt sich nach 30 Sekunden automatisch",
+    "proceed": "Mit dem Check-out fortfahren"
+  },
+  "gate": {
+    "seconds": "Sekunde|Sekunden",
+    "opening": "Die Schranke wird geöffnet …",
+    "error": "Die Schranke konnte nicht geöffnet werden. Bitte wenden Sie sich an die Rezeption."
+  },
+  "match": {
+    "title": "Geben Sie Ihre Daten ein",
+    "subtitle": "Geben Sie Ihr Kennzeichen und Ihre Schlüsselnummer ein, um Ihre Registrierung zu finden.",
+    "plateLabel": "Kennzeichen",
+    "keyLabel": "Schlüsselnummer",
+    "search": "Suchen",
+    "searching": "Suche läuft…",
+    "errorPlateEmpty": "Bitte geben Sie Ihr Kennzeichen ein.",
+    "errorPlateInvalid": "Das Kennzeichen darf nur Buchstaben und Zahlen enthalten.",
+    "errorKeyEmpty": "Bitte geben Sie Ihre Schlüsselnummer ein.",
+    "errorKeyInvalid": "Die Schlüsselnummer darf nur Ziffern enthalten.",
+    "resultTitle": "Treffer gefunden!",
+    "resultSubtitle": "Bitte überprüfen Sie Ihre Daten.",
+    "back": "Zurück",
+    "confirm": "Bestätigen",
+    "ok": "OK",
+    "continue": "Weiter",
+    "nomatchTitle": "Kein Treffer gefunden",
+    "nomatchBody": "Keine aktive Registrierung stimmt mit diesem Kennzeichen und dieser Schlüsselnummer überein. Bitte überprüfen Sie Ihre Daten oder kontaktieren Sie die Rezeption.",
+    "errorTitle": "Dienst nicht verfügbar",
+    "errorBody": "Der Kiosk kann das System derzeit nicht erreichen. Bitte wenden Sie sich an die Rezeption.",
+    "redirecting": "Weiterleitung in",
+    "retry": "Erneut versuchen",
+    "infoName": "Name",
+    "infoPlate": "Kennzeichen",
+    "infoKey": "Schlüsselnummer",
+    "infoPitch": "Stellplatz",
+    "infoArrival": "Ankunft",
+    "infoDeparture": "Abreise",
+    "infoGuests": "Gäste",
+    "infoCategory": "Kategorie",
+    "infoElectricity": "Strom",
+    "infoHasCar": "Extra Auto/Anhänger",
+    "infoDuration": "Aufenthaltsdauer",
+    "billStay": "Aufenthalt",
+    "billCar": "Extra Auto/Anhänger",
+    "billPower": "Strom",
+    "billBase": "Grundtarif",
+    "billExtra": "Zusatzstunden",
+    "unitDay": "Tag|Tage",
+    "unitHour": "Stunde|Stunden",
+    "unitMinute": "Minute|Minuten",
+    "infoTotal": "Gesamtrechnung",
+    "infoPaid": "Bereits bezahlt",
+    "infoDue": "Zu zahlen",
+    "payAlert": "Es ist noch ein Betrag offen. Bitte gehen Sie zur Rezeption, um Ihre Rechnung zu begleichen.",
+    "yes": "Ja",
+    "no": "Nein"
+  },
+  "inactivity": {
+    "warning": "Sind Sie noch da?",
+    "body": "Die Sitzung wird in wenigen Sekunden zurückgesetzt.",
+    "continue": "Weiter"
+  }
+}

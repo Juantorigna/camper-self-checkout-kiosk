@@ -1,0 +1,79 @@
+{
+  "lang": {
+    "title": "Self-Checkout",
+    "subtitle": "Scegli la lingua · Select your language"
+  },
+  "exitBar": {
+    "question": "Il tuo veicolo è posizionato davanti alla sbarra d'uscita?",
+    "subtext": "Assicurati di essere nella posizione corretta prima di procedere.",
+    "yes": "Sì, sono pronto",
+    "no": "No, torno più tardi"
+  },
+  "keyBox": {
+    "warning": "Inserisci la chiave gialla nell'apposita cassetta",
+    "done": "Ho inserito la chiave nella cassetta"
+  },
+  "barNotice": {
+    "message": "La sbarra di uscita si chiuderà automaticamente dopo 30 secondi",
+    "proceed": "Procedi con il check-out"
+  },
+  "gate": {
+    "seconds": "secondo|secondi",
+    "opening": "Apertura della sbarra in corso…",
+    "error": "Non è stato possibile aprire la sbarra. Rivolgiti alla reception."
+  },
+  "match": {
+    "title": "Inserisci i tuoi dati",
+    "subtitle": "Digita la targa e il numero della chiavetta per trovare la tua registrazione.",
+    "plateLabel": "Targa",
+    "keyLabel": "Numero chiavetta",
+    "search": "Cerca",
+    "searching": "Ricerca in corso…",
+    "errorPlateEmpty": "Inserisci la targa.",
+    "errorPlateInvalid": "La targa può contenere solo lettere e numeri.",
+    "errorKeyEmpty": "Inserisci il numero della chiavetta.",
+    "errorKeyInvalid": "Il numero della chiavetta può contenere solo cifre.",
+    "resultTitle": "Corrispondenza trovata!",
+    "resultSubtitle": "Verifica i tuoi dati.",
+    "back": "Indietro",
+    "confirm": "Conferma",
+    "ok": "OK",
+    "continue": "Continua",
+    "nomatchTitle": "Nessuna corrispondenza trovata",
+    "nomatchBody": "Nessuna registrazione attiva corrisponde a questa targa e chiavetta. Controlla i dati o contatta la reception.",
+    "errorTitle": "Servizio non disponibile",
+    "errorBody": "Il chiosco non riesce a collegarsi al sistema in questo momento. Rivolgiti alla reception.",
+    "redirecting": "Ritorno alla home tra",
+    "retry": "Riprova",
+    "infoName": "Nome",
+    "infoPlate": "Targa",
+    "infoKey": "Chiavetta",
+    "infoPitch": "Piazzola",
+    "infoArrival": "Arrivo",
+    "infoDeparture": "Partenza",
+    "infoGuests": "Ospiti",
+    "infoCategory": "Categoria",
+    "infoElectricity": "Corrente",
+    "infoHasCar": "Auto/rimorchio extra",
+    "infoDuration": "Durata sosta",
+    "billStay": "Sosta",
+    "billCar": "Costo auto",
+    "billPower": "Corrente elettrica",
+    "billBase": "Tariffa base",
+    "billExtra": "Ore extra",
+    "unitDay": "giorno|giorni",
+    "unitHour": "ora|ore",
+    "unitMinute": "minuto|minuti",
+    "infoTotal": "Totale conto",
+    "infoPaid": "Già pagato",
+    "infoDue": "Da pagare",
+    "payAlert": "C'è un importo da saldare. Recati alla reception per regolare il conto.",
+    "yes": "Sì",
+    "no": "No"
+  },
+  "inactivity": {
+    "warning": "Sei ancora lì?",
+    "body": "La sessione verrà reimpostata tra pochi secondi.",
+    "continue": "Continua"
+  }
+}

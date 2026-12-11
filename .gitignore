@@ -1,0 +1,56 @@
+# ── Secrets / environment ─────────────────────────────────────
+# db.env lives OUTSIDE the web root in production; these rules stop an
+# accidental copy inside the repo from ever being committed.
+*.env
+.env
+.env.*
+!*.env.example
+!dev/db.env.example
+!.env.example
+secrets/
+*.key
+*.p12
+*.pfx
+
+# ── PHP ───────────────────────────────────────────────────────
+vendor/
+composer.phar
+.phpunit.result.cache
+.phpunit.cache/
+
+# ── Node / front-end tooling (tests, linters) ─────────────────
+node_modules/
+npm-debug.log*
+playwright-report/
+test-results/
+coverage/
+
+# ── Android kiosk shell (if added to this repo) ───────────────
+.gradle/
+build/
+local.properties
+captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+.externalNativeBuild/
+.cxx/
+
+# ── Logs / runtime data ───────────────────────────────────────
+logs/
+*.log
+tmp/
+cache/
+
+# ── Editors / OS ──────────────────────────────────────────────
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

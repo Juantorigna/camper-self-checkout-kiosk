@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it"><!-- JS overwrites at runtime with the saved locale -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+  <!--
+    Content-Security-Policy (same policy as exit_bar.html)
+    default-src 'none'   — deny everything not listed
+    script-src  'self'   — only same-origin scripts
+    style-src   'self'   — fonts.css and the page styles
+    font-src    'self'   — the self-hosted fonts in ../fonts
+    img-src     'self'
+    connect-src 'self'   — fetch('../lang/xx.json')
+    form-action 'none', base-uri 'none'
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none';
+                 script-src 'self';
+                 style-src 'self';
+                 font-src 'self';
+                 img-src 'self';
+                 connect-src 'self';
+                 form-action 'none';
+                 base-uri 'none';">
+
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="no-referrer">
+
+  <title>Camper Area — Self-Checkout</title>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+
+  <link rel="stylesheet" href="../css/bar_notice.css">
+  <link rel="stylesheet" href="../css/connection.css">
+  <link rel="stylesheet" href="../css/service-hours.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- Exit-barrier notice — shown after the key drop-box screen -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <main class="page-wrapper" role="main">
+
+    <!-- ── Compact header ──────────────────────────────────────── -->
+    <header class="kiosk-header">
+      <img class="kiosk-logo" src="../img/logo.png" alt="" width="200" height="137">
+      <p class="kiosk-name">
+        Self-Checkout
+        <small>Camper Area</small>
+      </p>
+    </header>
+
+    <!-- ── Notice ──────────────────────────────────────────────── -->
+    <section class="notice-card" aria-labelledby="notice-heading">
+      <svg class="notice-icon" viewBox="0 0 24 24" fill="none"
+           xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 8.5V13l3 2" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 2.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <h1 id="notice-heading" class="notice-text" data-i18n="barNotice.message">
+        The exit barrier will close automatically after 30 seconds
+      </h1>
+    </section>
+
+    <!-- ── Action button ───────────────────────────────────────── -->
+    <div class="action-row">
+      <button id="btn-proceed" class="btn btn--proceed" type="button">
+        <span id="btn-proceed-label" data-i18n="barNotice.proceed">Proceed with the checkout</span>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true" focusable="false">
+          <path d="M5 12h14M14 6l6 6-6 6"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ── Step progress dots (4 of 5) ─────────────────────────── -->
+    <div class="step-dots"
+         role="progressbar"
+         aria-valuenow="4"
+         aria-valuemin="1"
+         aria-valuemax="5"
+         aria-label="Step 4 of 5">
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot active" aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+    </div>
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- INACTIVITY WARNING OVERLAY                                 -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="inactivity-warning"
+       class="inactivity-overlay"
+       hidden
+       role="alertdialog"
+       aria-modal="true"
+       aria-labelledby="inactivity-title"
+       aria-describedby="inactivity-desc">
+
+    <div class="inactivity-card">
+      <p id="inactivity-title"
+         class="inactivity-title"
+         data-i18n="inactivity.warning">
+        Are you still there?
+      </p>
+      <p id="inactivity-desc"
+         class="inactivity-body"
+         data-i18n="inactivity.body">
+        The session will reset in a few seconds.
+      </p>
+      <button
+        id="btn-inactivity-continue"
+        class="btn--inactivity"
+        type="button"
+        data-i18n="inactivity.continue">
+        Continue
+      </button>
+    </div>
+
+  </div>
+
+
+  <!--
+    Load order:
+      1. utils.js      — defines KioskUtils (must be first)
+      2. bar_notice.js — consumes KioskUtils
+  -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/bar_notice.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+/* ══════════════════════════════════════════════
+   Camper Area — Self-Checkout Kiosk
+   key_box.css — Key drop-box reminder (after Confirm)
+
+   Target device: 11" tablet held in PORTRAIT
+   (~800×1280 CSS px; iPad Pro 11" is 834×1194).
+   ══════════════════════════════════════════════ */
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Design tokens ── */
+:root {
+  /* Brand palette: navy (primary), gold (secondary), white.
+     The tints are navy mixed into white, written as opaque hex values so
+     they look the same wherever they are layered. */
+  --navy:         #0b132b;
+  --gold:         #ffdf00;
+  --white:        #fff;
+  --navy-soft:    #545a6b;  /* 70 % navy: secondary text */
+  --tint:         #f0f1f2;  /*  6 % navy: page and field backgrounds */
+  --tint-dark:    #dddee1;  /* 14 % navy: borders, inactive dots */
+  --gold-light:   #fff9d1;  /* pale gold: warning card background */
+  --shadow:       0 4px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg:    0 8px 40px rgba(0, 0, 0, 0.16);
+  --radius-sm:    8px;
+  --radius-md:    16px;
+  --radius-lg:    24px;
+  --font-body:    "DM Sans", sans-serif;
+  --font-display: "DM Serif Display", serif;
+}
+
+/* ── Global ── */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;       /* no swipe-back / pull-to-refresh at the page edge */
+  font-family: var(--font-body);
+  background: var(--tint);
+  color: var(--navy);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ══════════════════════════════════════════════
+   PAGE WRAPPER
+   One vertical column: header → warning → image → button → dots.
+   justify-content:center splits any spare height above and below,
+   so the stack stays centred on 1194px and 1280px tall tablets alike.
+   ══════════════════════════════════════════════ */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px 40px 48px;
+  gap: clamp(24px, 3.4vh, 44px);
+  position: relative;
+  background: linear-gradient(175deg, var(--white) 0%, var(--tint) 100%);
+  animation: fadeIn 0.35s ease-out both;
+}
+
+
+
+/* ══════════════════════════════════════════════
+   COMPACT HEADER
+   ══════════════════════════════════════════════ */
+.kiosk-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: fadeDown 0.45s ease-out both;
+}
+
+/* The logo is a wide badge (200x137 source): only the HEIGHT is fixed and
+   width:auto keeps its proportions. */
+.kiosk-logo {
+  display: block;
+  height: 72px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.kiosk-name {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.kiosk-name small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--navy-soft);
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════════════
+   WARNING BANNER
+   Gold (the key is yellow): icon on the left, instruction text beside it.
+   ══════════════════════════════════════════════ */
+.warning-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 720px;
+  width: 100%;
+  padding: 32px 40px;
+  border-radius: var(--radius-lg);
+  background: var(--gold-light);
+  border: 3px solid var(--gold);
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.45s 0.1s ease-out both;
+}
+
+.warning-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  color: var(--navy);
+}
+
+.warning-text {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+/* ══════════════════════════════════════════════
+   BOX IMAGE
+   Sits under the warning. The image keeps its own proportions.
+   ══════════════════════════════════════════════ */
+.image-card {
+  max-width: 720px;
+  width: 100%;
+  height: clamp(280px, 36vh, 480px);
+  background: var(--tint);           /* frames the image, like the exit-bar card */
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;                  /* clips the image to the card radius */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeUp 0.45s 0.15s ease-out both;
+}
+
+.box-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;               /* never crops the box */
+  display: block;
+}
+
+/* ══════════════════════════════════════════════
+   ACTION BUTTON
+   Full width, single primary action.
+   ══════════════════════════════════════════════ */
+.action-row {
+  width: 100%;
+  max-width: 720px;
+  animation: fadeUp 0.45s 0.2s ease-out both;
+}
+
+.btn {
+  width: 100%;
+  min-height: 112px;
+  padding: 16px 32px;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  letter-spacing: 0.01em;
+  transition:
+    transform    0.12s ease,
+    box-shadow   0.12s ease,
+    background   0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--continue {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(11, 19, 43, 0.35);
+}
+
+.btn--continue:hover {
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 6px 28px rgba(11, 19, 43, 0.45);
+}
+
+.btn--continue:active {
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 2px 10px rgba(11, 19, 43, 0.3);
+}
+
+.btn-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   STEP DOTS
+   ══════════════════════════════════════════════ */
+.step-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  animation: fadeUp 0.45s 0.3s ease-out both;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tint-dark);
+  transition: width 0.2s ease, border-radius 0.2s ease, background 0.2s ease;
+}
+
+.step-dot.active {
+  width: 36px;
+  border-radius: 6px;
+  background: var(--navy);
+}
+
+/* ══════════════════════════════════════════════
+   INACTIVITY WARNING OVERLAY
+   ══════════════════════════════════════════════ */
+.inactivity-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 43, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.inactivity-overlay[hidden] {
+  display: none !important;
+}
+
+.inactivity-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 56px 48px;
+  text-align: center;
+  max-width: 620px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+}
+
+.inactivity-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.inactivity-body {
+  font-size: 22px;
+  color: var(--navy-soft);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.btn--inactivity {
+  width: 100%;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 600;
+  padding: 20px 44px;
+  min-height: 96px;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn--inactivity:hover  { background: var(--gold); color: var(--navy); }
+
+.btn--inactivity:active {
+  transform: scale(0.98);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn--inactivity:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

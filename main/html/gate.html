@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it"><!-- JS overwrites at runtime with the saved locale -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+  <!--
+    Content-Security-Policy (same policy as the other screens)
+    default-src 'none'   — deny everything not listed
+    script-src  'self'   — only same-origin scripts
+    style-src   'self'   — fonts.css and the page styles
+    font-src    'self'   — the self-hosted fonts in ../fonts
+    img-src     'self'   — covers ../img/logo.png (the ring itself is inline SVG)
+    connect-src 'self'   — fetch('../lang/xx.json') and fetch('../../app/api/checkout.php')
+    form-action 'none', base-uri 'none'
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none';
+                 script-src 'self';
+                 style-src 'self';
+                 font-src 'self';
+                 img-src 'self';
+                 connect-src 'self';
+                 form-action 'none';
+                 base-uri 'none';">
+
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="no-referrer">
+
+  <title>Camper Area — Self-Checkout</title>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+
+  <link rel="stylesheet" href="../css/gate.css">
+  <link rel="stylesheet" href="../css/connection.css">
+</head>
+<!-- data-service-hours="off": no night-time layer on this page. By the time the guest is here the
+       barrier is being opened; a card at 19:45:00 would hide the countdown. See utils.js, "SERVICE HOURS". -->
+<body data-service-hours="off">
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- Gate screen — asks the server to check out + open the      -->
+  <!-- barrier, then shows a 30 s countdown and returns home.     -->
+  <!-- No buttons: the guest only drives through.                 -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <main class="page-wrapper" role="main">
+
+    <!-- ── Compact header ──────────────────────────────────────── -->
+    <header class="kiosk-header">
+      <img class="kiosk-logo" src="../img/logo.png" alt="" width="200" height="137">
+      <p class="kiosk-name">
+        Self-Checkout
+        <small>Camper Area</small>
+      </p>
+    </header>
+
+    <!-- ── Countdown ring ──────────────────────────────────────── -->
+    <!--
+      Two stacked layers inside one square box:
+        1. <svg>  — the ring: a thin faint-navy track + a thick navy arc.
+        2. .countdown-readout — the number and the unit word, centred on top.
+      role="timer" tells screen readers this is a countdown.
+    -->
+    <div id="countdown" class="countdown" role="timer" aria-label="Countdown">
+
+      <svg class="countdown-ring" viewBox="0 0 400 400"
+           xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <!-- Track: the full circle, always visible -->
+        <circle class="ring-track" cx="200" cy="200" r="180"/>
+
+        <!-- Arc: shrinks as time runs out (gate.js animates stroke-dashoffset) -->
+        <circle id="ring-arc" class="ring-arc" cx="200" cy="200" r="180"
+                stroke="#0b132b"/>
+      </svg>
+
+      <div class="countdown-readout">
+        <span id="countdown-number" class="countdown-number">30</span>
+        <!-- No data-i18n here: gate.js picks the singular/plural form of gate.seconds itself -->
+        <span id="countdown-unit"   class="countdown-unit">seconds</span>
+      </div>
+
+    </div>
+
+    <!-- ── Status line: "Opening the barrier…" until the server confirms ── -->
+    <!-- gate.js hides it (visibility, so the layout does not jump) once the barrier is open. -->
+    <p id="gate-status" class="gate-status" role="status" data-i18n="gate.opening">
+      Opening the barrier…
+    </p>
+
+    <!-- ── Failure card: replaces ring + status if the barrier did not open ── -->
+    <section id="gate-error" class="gate-error" role="alert" hidden>
+      <svg class="gate-error-icon" viewBox="0 0 24 24" fill="none"
+           xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M12 3L2 20h20L12 3z" stroke="currentColor" stroke-width="2"
+              stroke-linejoin="round"/>
+        <path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="17" r="1.1" fill="currentColor"/>
+      </svg>
+      <h1 class="gate-error-text" data-i18n="gate.error">
+        The barrier could not be opened. Please go to the reception.
+      </h1>
+    </section>
+
+    <!-- ── Step progress dots (5 of 5) ─────────────────────────── -->
+    <div class="step-dots"
+         role="progressbar"
+         aria-valuenow="5"
+         aria-valuemin="1"
+         aria-valuemax="5"
+         aria-label="Step 5 of 5">
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot active" aria-hidden="true"></span>
+    </div>
+
+  </main>
+
+  <!--
+    Load order:
+      1. utils.js — defines KioskUtils (must be first)
+      2. gate.js  — consumes KioskUtils
+
+    No inactivity overlay on this page: the countdown (30 s) and the failure
+    message (15 s) both end before the 60 s inactivity limit.
+  -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/gate.js"></script>
+
+</body>
+</html>

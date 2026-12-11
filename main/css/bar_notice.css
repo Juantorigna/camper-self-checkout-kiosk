@@ -1,0 +1,331 @@
+/* ══════════════════════════════════════════════
+   Camper Area — Self-Checkout Kiosk
+   bar_notice.css — Exit-barrier notice (after the key drop-box)
+
+   Target device: 11" tablet held in PORTRAIT
+   (~800×1280 CSS px; iPad Pro 11" is 834×1194).
+   ══════════════════════════════════════════════ */
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Design tokens ── */
+:root {
+  /* Brand palette: navy (primary), gold (secondary), white.
+     The tints are navy mixed into white, written as opaque hex values so
+     they look the same wherever they are layered. */
+  --navy:         #0b132b;
+  --gold:         #ffdf00;
+  --white:        #fff;
+  --navy-soft:    #545a6b;  /* 70 % navy: secondary text */
+  --tint:         #f0f1f2;  /*  6 % navy: page and field backgrounds */
+  --tint-dark:    #dddee1;  /* 14 % navy: borders, inactive dots */
+  --red:          #c0392b;
+  --red-dark:     #962d22;
+  --shadow:       0 4px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg:    0 8px 40px rgba(0, 0, 0, 0.16);
+  --radius-sm:    8px;
+  --radius-md:    16px;
+  --radius-lg:    24px;
+  --font-body:    "DM Sans", sans-serif;
+  --font-display: "DM Serif Display", serif;
+}
+
+/* ── Global ── */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;       /* no swipe-back / pull-to-refresh at the page edge */
+  font-family: var(--font-body);
+  background: var(--tint);
+  color: var(--navy);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ══════════════════════════════════════════════
+   PAGE WRAPPER
+   One vertical column: header → notice → button → dots.
+   justify-content:center splits any spare height above and below,
+   so the stack stays centred on 1194px and 1280px tall tablets alike.
+   ══════════════════════════════════════════════ */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px 40px 48px;
+  gap: clamp(24px, 3.4vh, 44px);
+  position: relative;
+  background: linear-gradient(175deg, var(--white) 0%, var(--tint) 100%);
+  animation: fadeIn 0.35s ease-out both;
+}
+
+
+
+/* ══════════════════════════════════════════════
+   COMPACT HEADER
+   ══════════════════════════════════════════════ */
+.kiosk-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: fadeDown 0.45s ease-out both;
+}
+
+/* The logo is a wide badge (200x137 source): only the HEIGHT is fixed and
+   width:auto keeps its proportions. */
+.kiosk-logo {
+  display: block;
+  height: 72px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.kiosk-name {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.kiosk-name small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--navy-soft);
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════════════
+   NOTICE CARD
+   Clock icon above one large sentence. This is the whole message of the
+   screen, so it gets the space and the type size.
+   ══════════════════════════════════════════════ */
+.notice-card {
+  max-width: 720px;
+  width: 100%;
+  padding: 56px 48px 60px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  animation: fadeUp 0.45s 0.1s ease-out both;
+}
+
+.notice-icon {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 32px;
+  color: var(--navy);
+  display: block;
+}
+
+.notice-text {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+/* ══════════════════════════════════════════════
+   ACTION BUTTON
+   One big, full-width primary action.
+   ══════════════════════════════════════════════ */
+.action-row {
+  width: 100%;
+  max-width: 720px;
+  animation: fadeUp 0.45s 0.2s ease-out both;
+}
+
+.btn {
+  width: 100%;
+  min-height: 180px;
+  padding: 24px;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  letter-spacing: 0.03em;
+  transition:
+    transform    0.12s ease,
+    box-shadow   0.12s ease,
+    background   0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 4px solid var(--red-dark);
+  outline-offset: 4px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Red on purpose: this is the one action on the screen and it must draw the eye. */
+.btn--proceed {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 6px 24px rgba(192, 57, 43, 0.4);
+}
+
+.btn--proceed:hover {
+  background: var(--red-dark);
+  box-shadow: 0 8px 32px rgba(192, 57, 43, 0.5);
+}
+
+.btn--proceed:active {
+  background: var(--red-dark);
+  box-shadow: 0 2px 10px rgba(192, 57, 43, 0.35);
+}
+
+/* Label stays on ONE line; bar_notice.js shrinks the font until it fits. */
+.btn span {
+  white-space: nowrap;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   STEP DOTS
+   ══════════════════════════════════════════════ */
+.step-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  animation: fadeUp 0.45s 0.3s ease-out both;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tint-dark);
+  transition: width 0.2s ease, border-radius 0.2s ease, background 0.2s ease;
+}
+
+.step-dot.active {
+  width: 36px;
+  border-radius: 6px;
+  background: var(--navy);
+}
+
+/* ══════════════════════════════════════════════
+   INACTIVITY WARNING OVERLAY
+   ══════════════════════════════════════════════ */
+.inactivity-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 43, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.inactivity-overlay[hidden] {
+  display: none !important;
+}
+
+.inactivity-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 56px 48px;
+  text-align: center;
+  max-width: 620px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+}
+
+.inactivity-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.inactivity-body {
+  font-size: 22px;
+  color: var(--navy-soft);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.btn--inactivity {
+  width: 100%;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 600;
+  padding: 20px 44px;
+  min-height: 96px;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn--inactivity:hover  { background: var(--gold); color: var(--navy); }
+
+.btn--inactivity:active {
+  transform: scale(0.98);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn--inactivity:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

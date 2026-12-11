@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none';
+                 script-src 'self';
+                 style-src 'self';
+                 font-src 'self';
+                 img-src 'self' data:;
+                 connect-src 'self';
+                 form-action 'none';
+                 base-uri 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="no-referrer">
+  <title>Camper Area — Self-Checkout</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/match.css">
+  <link rel="stylesheet" href="../css/connection.css">
+  <link rel="stylesheet" href="../css/service-hours.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SCREEN 3 — Enter Plate + Key Number                       -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <main class="page-wrapper" role="main">
+
+    <!-- ── Compact header ── -->
+    <header class="kiosk-header">
+      <img class="kiosk-logo" src="../img/logo.png" alt="" width="200" height="137">
+      <p class="kiosk-name">
+        Self-Checkout
+        <small>Camper Area</small>
+      </p>
+    </header>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- VIEW 1 — Entry form + keyboard          -->
+    <!-- ════════════════════════════════════════ -->
+    <div id="view-entry" class="view active">
+
+      <article class="entry-card">
+        <h1 class="entry-card__title" data-i18n="match.title">
+          Enter your details
+        </h1>
+        <p class="entry-card__subtitle" data-i18n="match.subtitle">
+          Type your license plate and key number to find your registration.
+        </p>
+
+        <div class="input-group">
+          <label class="input-label" data-i18n="match.plateLabel">License plate</label>
+          <input
+            id="input-plate"
+            class="input-field"
+            type="text"
+            maxlength="10"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            inputmode="none"
+            readonly
+            aria-label="License plate"
+            data-i18n-aria="match.plateLabel">
+          <p id="error-plate" class="input-error" aria-live="polite"></p>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" data-i18n="match.keyLabel">Key number</label>
+          <input
+            id="input-key"
+            class="input-field"
+            type="text"
+            maxlength="3"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            inputmode="none"
+            readonly
+            aria-label="Key number"
+            data-i18n-aria="match.keyLabel">
+          <p id="error-key" class="input-error" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <!-- On-screen keyboard -->
+      <div class="keyboard" role="group" aria-label="On-screen keyboard">
+        <div class="keyboard__row">
+          <button class="key" data-key="1" type="button">1</button>
+          <button class="key" data-key="2" type="button">2</button>
+          <button class="key" data-key="3" type="button">3</button>
+          <button class="key" data-key="4" type="button">4</button>
+          <button class="key" data-key="5" type="button">5</button>
+          <button class="key" data-key="6" type="button">6</button>
+          <button class="key" data-key="7" type="button">7</button>
+          <button class="key" data-key="8" type="button">8</button>
+          <button class="key" data-key="9" type="button">9</button>
+          <button class="key" data-key="0" type="button">0</button>
+        </div>
+        <div class="keyboard__row">
+          <button class="key" data-key="Q" type="button">Q</button>
+          <button class="key" data-key="W" type="button">W</button>
+          <button class="key" data-key="E" type="button">E</button>
+          <button class="key" data-key="R" type="button">R</button>
+          <button class="key" data-key="T" type="button">T</button>
+          <button class="key" data-key="Y" type="button">Y</button>
+          <button class="key" data-key="U" type="button">U</button>
+          <button class="key" data-key="I" type="button">I</button>
+          <button class="key" data-key="O" type="button">O</button>
+          <button class="key" data-key="P" type="button">P</button>
+        </div>
+        <div class="keyboard__row">
+          <button class="key" data-key="A" type="button">A</button>
+          <button class="key" data-key="S" type="button">S</button>
+          <button class="key" data-key="D" type="button">D</button>
+          <button class="key" data-key="F" type="button">F</button>
+          <button class="key" data-key="G" type="button">G</button>
+          <button class="key" data-key="H" type="button">H</button>
+          <button class="key" data-key="J" type="button">J</button>
+          <button class="key" data-key="K" type="button">K</button>
+          <button class="key" data-key="L" type="button">L</button>
+        </div>
+        <div class="keyboard__row">
+          <button class="key" data-key="Z" type="button">Z</button>
+          <button class="key" data-key="X" type="button">X</button>
+          <button class="key" data-key="C" type="button">C</button>
+          <button class="key" data-key="V" type="button">V</button>
+          <button class="key" data-key="B" type="button">B</button>
+          <button class="key" data-key="N" type="button">N</button>
+          <button class="key" data-key="M" type="button">M</button>
+          <button class="key key--backspace" id="key-backspace" type="button" aria-label="Backspace">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12)"/>
+              <line x1="20" y1="12" x2="10" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <!-- Row 5: "for show" keys. The field displays them, but match.js (cleanPlate) turns Ö→O,
+             Ü→U and removes "-" before validating or searching, so the server only gets A-Z 0-9. -->
+        <div class="keyboard__row">
+          <button class="key" data-key="Ö" type="button">Ö</button>
+          <button class="key" data-key="Ü" type="button">Ü</button>
+          <button class="key" data-key="-" type="button">-</button>
+        </div>
+      </div>
+
+      <!-- Search button -->
+      <button id="btn-search" class="btn-search" type="button" disabled>
+        <svg class="btn-search__icon" viewBox="0 0 24 24" fill="none"
+             xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span data-i18n="match.search">Search</span>
+      </button>
+
+    </div>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- VIEW 2 — Match found: guest info        -->
+    <!-- ════════════════════════════════════════ -->
+    <div id="view-result" class="view">
+
+      <div class="result-card">
+        <h2 class="result-card__title" data-i18n="match.resultTitle">Registration found</h2>
+        <p class="result-card__subtitle" data-i18n="match.resultSubtitle">Please confirm your details.</p>
+
+        <!-- Shown by match.js only when a balance is due (or the bill could not be computed).
+             It sits above the table so it stays visible without scrolling the longer recap. -->
+        <div id="pay-alert" class="pay-alert" role="alert" hidden>
+          <svg class="pay-alert__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true" focusable="false">
+            <path d="M12 3L2 21h20L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 10v5M12 18v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p data-i18n="match.payAlert">You have an outstanding balance. Please go to the reception to settle your bill.</p>
+        </div>
+
+        <!-- Details + itemised bill: this part scrolls when it does not fit -->
+        <div class="info-scroll">
+          <table class="info-table" aria-label="Registration details">
+            <tbody id="info-tbody">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bill total / already paid / amount due: pinned, never scrolls away -->
+        <table class="info-table info-summary" aria-label="Bill summary">
+          <tbody id="summary-tbody">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-result-back" class="btn-back" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true" focusable="false">
+            <path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="match.back">Back</span>
+        </button>
+        <button id="btn-result-confirm" class="btn-confirm" type="button">
+          <span id="btn-result-confirm-label" data-i18n="match.confirm">Confirm</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true" focusable="false">
+            <path d="M5 12h14M14 6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- VIEW 3 — No match / service unavailable (same card, wording swapped by match.js) -->
+    <!-- ════════════════════════════════════════ -->
+    <div id="view-nomatch" class="view">
+
+      <div class="nomatch-card">
+        <div class="nomatch-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 id="nomatch-title" class="nomatch-title" data-i18n="match.nomatchTitle">No registration found</h2>
+        <p id="nomatch-body" class="nomatch-body" data-i18n="match.nomatchBody">
+          No active registration matches this plate and key number. Please check your details or contact reception.
+        </p>
+        <p class="nomatch-countdown">
+          <span data-i18n="match.redirecting">Redirecting in</span>
+          <span id="countdown-number">5</span>
+        </p>
+        <button id="btn-retry" class="btn-retry" type="button" data-i18n="match.retry">Try again</button>
+      </div>
+
+    </div>
+
+    <!-- ── Step progress dots ── -->
+    <div class="step-dots"
+         role="progressbar"
+         aria-valuenow="3"
+         aria-valuemin="1"
+         aria-valuemax="9"
+         aria-label="Step 3 of 9">
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot active" aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+      <span class="step-dot"        aria-hidden="true"></span>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- LOADING OVERLAY                                            -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="loading-overlay" class="loading-overlay" hidden aria-live="assertive">
+    <div class="spinner"></div>
+    <p class="loading-text" data-i18n="match.searching">Searching…</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- INACTIVITY WARNING OVERLAY                                 -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="inactivity-warning"
+       class="inactivity-overlay"
+       hidden
+       role="alertdialog"
+       aria-modal="true"
+       aria-labelledby="inactivity-title"
+       aria-describedby="inactivity-desc">
+    <div class="inactivity-card">
+      <p id="inactivity-title" class="inactivity-title" data-i18n="inactivity.warning">
+        Are you still there?
+      </p>
+      <p id="inactivity-desc" class="inactivity-body" data-i18n="inactivity.body">
+        The session will reset in a few seconds.
+      </p>
+      <button id="btn-inactivity-continue" class="btn--inactivity" type="button"
+              data-i18n="inactivity.continue">
+        Continue
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/match.js"></script>
+</body>
+</html>

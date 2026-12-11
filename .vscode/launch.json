@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Kiosk: open in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8000/main/html/checkout.html",
+      "preLaunchTask": "Kiosk: start server",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

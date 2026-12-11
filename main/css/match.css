@@ -1,0 +1,887 @@
+/* ══════════════════════════════════════════════
+   Camper Area — Self-Checkout Kiosk
+   match.css — Screen 3: Plate + Key Entry & Result
+
+   Target device: 11" tablet held in PORTRAIT
+   (~800×1280 CSS px; iPad Pro 11" is 834×1194).
+   ══════════════════════════════════════════════ */
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Design tokens (shared with exit_bar.css) ── */
+:root {
+  /* Brand palette: navy (primary), gold (secondary), white.
+     The tints are navy mixed into white, written as opaque hex values so
+     they look the same wherever they are layered. */
+  --navy:         #0b132b;
+  --gold:         #ffdf00;
+  --white:        #fff;
+  --navy-soft:    #545a6b;  /* 70 % navy: secondary text */
+  --tint:         #f0f1f2;  /*  6 % navy: page and field backgrounds */
+  --tint-dark:    #dddee1;  /* 14 % navy: borders, inactive dots */
+  --orange:       #d95f02;  /* backspace key: white icon on it has ~4:1 contrast */
+  --orange-dark:  #b34d00;  /* backspace key while pressed */
+  --red:          #c0392b;
+  --red-light:    #f9ebea;
+  --shadow:       0 4px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg:    0 8px 40px rgba(0, 0, 0, 0.16);
+  --radius-sm:    8px;
+  --radius-md:    16px;
+  --radius-lg:    24px;
+  --font-body:    "DM Sans", sans-serif;
+  --font-display: "DM Serif Display", serif;
+}
+
+/* ── Global ── */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;       /* no swipe-back / pull-to-refresh at the page edge */
+  font-family: var(--font-body);
+  background: var(--tint);
+  color: var(--navy);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ══════════════════════════════════════════════
+   PAGE WRAPPER
+   One vertical column: header → active view → dots.
+   The active view has flex:1, so it takes ALL the height the header
+   and dots do not use. That is what makes the screen fill the tablet.
+   ══════════════════════════════════════════════ */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 32px 32px 36px;
+  gap: clamp(14px, 1.8vh, 24px);
+  position: relative;
+  background: linear-gradient(175deg, var(--white) 0%, var(--tint) 100%);
+  animation: fadeIn 0.35s ease-out both;
+}
+
+/* ══════════════════════════════════════════════
+   COMPACT HEADER (same pattern as exit_bar)
+   ══════════════════════════════════════════════ */
+.kiosk-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+  animation: fadeDown 0.45s ease-out both;
+}
+
+/* The logo is a wide badge (200x137 source): only the HEIGHT is fixed and
+   width:auto keeps its proportions. */
+.kiosk-logo {
+  display: block;
+  height: 72px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.kiosk-name {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.kiosk-name small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--navy-soft);
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════════════
+   VIEW MANAGEMENT — entry vs result vs no-match
+   ══════════════════════════════════════════════ */
+.view {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 1.8vh, 24px);
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.view.active {
+  display: flex;
+}
+
+/* ══════════════════════════════════════════════
+   ENTRY VIEW — plate + key inputs + keyboard
+   Vertical order, top to bottom:
+     card (flex:1, absorbs spare height) → keyboard → Search button.
+   The keyboard and button sit at the BOTTOM on purpose: that is where
+   thumbs rest when a tablet is held upright.
+   ══════════════════════════════════════════════ */
+.entry-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 736px;
+  width: 100%;
+  flex: 1;                      /* take the spare height... */
+  min-height: 0;
+  display: flex;                /* ...and centre the content inside it */
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 32px 44px 20px;      /* less padding at the bottom: the key field sits closer to the card's lower edge */
+  animation: fadeUp 0.45s 0.1s ease-out both;
+}
+
+/* "Safe" centring. justify-content:center would push the overflow out of
+   BOTH ends when the card is shorter than its content (the title then
+   sticks out above the card). Auto margins on the first and last child
+   centre the same way when there is spare room, but when there is none
+   the overflow only runs downwards and the title stays inside the card. */
+.entry-card > :first-child { margin-top: auto; }
+.entry-card > :last-child  { margin-bottom: auto; }
+
+.entry-card__title {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.entry-card__subtitle {
+  font-size: 20px;
+  color: var(--navy-soft);
+  text-align: center;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+/* ── Input groups ── */
+.input-group {
+  margin-bottom: 12px;
+}
+
+.input-label {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.input-field {
+  width: 100%;
+  height: clamp(72px, 7vh, 88px);
+  border: 2px solid var(--navy-soft);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  caret-color: var(--navy);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  /* Prevent native keyboard on tablet */
+  -webkit-user-modify: read-only;
+}
+
+/* Selected field: a solid gold box (border included), navy text. No halo. */
+.input-field:focus,
+.input-field.focused {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.input-field.error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.12);
+}
+
+.input-error {
+  font-size: 18px;
+  color: var(--red);
+  margin-top: 6px;
+  min-height: 26px;
+}
+
+/* ══════════════════════════════════════════════
+   ON-SCREEN KEYBOARD
+   Ten keys per row must fit in ~736px: (736 - 9 gaps × 8px) / 10 ≈ 66px
+   wide. Height scales with the tablet (vh) so five rows always fit
+   (row 5 = the "for show" keys Ö Ü -, see cleanPlate in match.js).
+   ══════════════════════════════════════════════ */
+.keyboard {
+  max-width: 736px;
+  width: 100%;
+  animation: fadeUp 0.45s 0.2s ease-out both;
+  flex-shrink: 0;
+}
+
+.keyboard__row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.key {
+  min-width: 56px;
+  height: clamp(68px, 6.8vh, 92px);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.1s ease, background 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+  flex: 1;
+  max-width: 80px;
+}
+
+.key:active {
+  transform: scale(0.93);
+  background: var(--tint-dark);
+}
+
+.key--wide {
+  min-width: 100px;
+  max-width: 130px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.key--backspace {
+  min-width: 96px;
+  max-width: 120px;
+  background: var(--orange);
+  color: var(--white);   /* the SVG uses stroke="currentColor", so this colours the icon */
+}
+
+/* .key:active (grey) would otherwise win on specificity, so restate the pressed state. */
+.key--backspace:active {
+  background: var(--orange-dark);
+}
+
+.key--backspace svg {
+  width: 36px;
+  height: 36px;
+}
+
+/* ── Search button ── */
+.btn-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 736px;
+  min-height: clamp(84px, 8vh, 104px);
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(11, 19, 43, 0.35);
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  animation: fadeUp 0.45s 0.3s ease-out both;
+}
+
+.btn-search:hover {
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 6px 28px rgba(11, 19, 43, 0.45);
+}
+
+.btn-search:active {
+  transform: scale(0.98);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-search:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-search:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.btn-search__icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   SHORT SCREENS
+   The entry view is a stack of fixed-size parts (card, 5 keyboard rows,
+   Search button). On a tablet 1194px tall they all fit with room to spare;
+   on shorter screens (a 10.2" iPad is ~1080px, a desktop browser window
+   less) the card is what gets squeezed. These queries tighten it in steps
+   so its content still fits. Each step only overrides the one before it.
+   ══════════════════════════════════════════════ */
+@media (max-height: 1250px) {
+  .key                   { height: 66px; }   /* five keyboard rows: shorter keys keep the card from overflowing */
+}
+
+@media (max-height: 1100px) {
+  .entry-card            { padding: 18px 44px; }
+  .entry-card__subtitle  { margin-bottom: 14px; }
+  .input-field           { height: 64px; }
+  .key                   { height: 62px; }
+  .btn-search            { min-height: 76px; }
+}
+
+@media (max-height: 960px) {
+  .entry-card__title     { font-size: 32px; }
+  .input-label           { margin-bottom: 4px; }
+  .input-field           { height: 56px; }
+  .input-error           { min-height: 18px; }
+  .key                   { height: 54px; }
+  .btn-search            { min-height: 68px; }
+}
+
+/* ══════════════════════════════════════════════
+   LOADING OVERLAY
+   ══════════════════════════════════════════════ */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 43, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  z-index: 800;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.loading-overlay[hidden] {
+  display: none !important;
+}
+
+.spinner {
+  width: 72px;
+  height: 72px;
+  border: 6px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ══════════════════════════════════════════════
+   RESULT VIEW — match found
+   ══════════════════════════════════════════════ */
+.result-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 736px;
+  width: 100%;
+  padding: 40px 44px 32px;
+  animation: fadeUp 0.4s ease-out both;
+  /* Column layout: title + alert on top, scrolling details in the middle,
+     pinned summary at the bottom. Only .info-scroll scrolls. */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+.result-card__title,
+.result-card__subtitle,
+.pay-alert,
+.info-summary {
+  flex-shrink: 0;
+}
+
+.info-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Summary sits under the scroll area, separated by a rule. */
+.info-summary {
+  border-top: 2px solid var(--tint-dark);
+  margin-top: 4px;
+}
+
+.result-card__title {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.result-card__subtitle {
+  font-size: 20px;
+  color: var(--navy-soft);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* ── Info rows ── */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table tr {
+  border-bottom: 1px solid var(--tint);
+}
+
+.info-table tr:last-child {
+  border-bottom: none;
+}
+
+.info-table th {
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  /* Tighter than the plain 9-row version: the itemised bill adds many rows.
+     The rows scroll inside .info-scroll if they still do not fit. */
+  padding: 12px 10px;
+  white-space: nowrap;
+  width: 40%;
+  vertical-align: top;
+}
+
+.info-table td {
+  text-align: right;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 10px 10px;
+}
+
+/* Bill breakdown: section header (Sosta / Auto / Corrente) and indented detail rows */
+.info-row--section th,
+.info-row--section td {
+  background: var(--tint);
+  color: var(--navy);
+}
+
+.info-row--sub th {
+  padding: 6px 10px 6px 28px;
+  font-size: 17px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+.info-row--sub td {
+  padding: 6px 10px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* Amount due row: gold band, so the figure the guest must act on stands out.
+   Navy on gold keeps the text readable (same pairing as the selected field).
+   A <tr> cannot be rounded itself, so only its first and last cell get corners. */
+.info-row--due th,
+.info-row--due td {
+  font-size: 30px;
+  color: var(--navy);
+  background: var(--gold);
+}
+
+.info-row--due th {
+  border-radius: var(--radius-sm, 10px) 0 0 var(--radius-sm, 10px);
+}
+
+.info-row--due td {
+  border-radius: 0 var(--radius-sm, 10px) var(--radius-sm, 10px) 0;
+}
+
+/* Reception alert. `[hidden]` must win over `display:flex`, hence the extra rule. */
+.pay-alert {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--red-light);
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pay-alert[hidden] {
+  display: none !important;
+}
+
+.pay-alert__icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+/* Badge helpers */
+.badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 24px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.badge--yes {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.badge--no {
+  background: var(--tint);
+  color: var(--navy-soft);
+}
+
+/* ── Result action buttons ── */
+.result-actions {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 736px;
+  flex-shrink: 0;
+  animation: fadeUp 0.4s 0.1s ease-out both;
+}
+
+.btn-back,
+.btn-confirm {
+  flex: 1;
+  min-height: clamp(88px, 8.5vh, 112px);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: transform 0.12s ease, background 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-back {
+  background: var(--white);
+  color: var(--navy-soft);
+  border: 2px solid var(--tint-dark);
+  box-shadow: var(--shadow);
+}
+
+.btn-back:hover {
+  background: var(--tint);
+  border-color: var(--navy-soft);
+}
+
+.btn-back:active {
+  transform: scale(0.98);
+  background: var(--tint-dark);
+}
+
+.btn-confirm {
+  flex: 1.4;                    /* primary action gets more width */
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(11, 19, 43, 0.35);
+}
+
+.btn-confirm:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-confirm:active {
+  transform: scale(0.98);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* Balance due: the button reads "OK" (back to screen 1), so the arrow is dropped. */
+.btn-confirm.is-ok .btn-icon {
+  display: none;
+}
+
+.btn-confirm:focus-visible,
+.btn-back:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.btn-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   NO-MATCH VIEW
+   ══════════════════════════════════════════════ */
+#view-nomatch {
+  justify-content: center;      /* centre the card in the spare height */
+}
+
+.nomatch-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 680px;
+  width: 100%;
+  padding: 64px 48px;
+  text-align: center;
+  animation: fadeUp 0.4s ease-out both;
+}
+
+.nomatch-icon {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 32px;
+  border-radius: 50%;
+  background: var(--red-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nomatch-icon svg {
+  width: 56px;
+  height: 56px;
+  color: var(--red);
+}
+
+.nomatch-title {
+  font-family: var(--font-display);
+  font-size: 38px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.nomatch-body {
+  font-size: 22px;
+  color: var(--navy-soft);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.nomatch-countdown {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--navy-soft);
+}
+
+/* Only the number gets the circle. A bare `span` selector also matched the
+   "Redirecting in" label span, squeezing it into a 44px circle. */
+#countdown-number {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--navy);
+  font-weight: 700;
+  text-align: center;
+  margin-left: 8px;
+}
+
+.btn-retry {
+  margin-top: 32px;
+  width: 100%;
+  min-height: 92px;
+  padding: 0 32px;
+  border: 2px solid var(--tint-dark);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  color: var(--navy-soft);
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-retry:hover {
+  background: var(--tint);
+  border-color: var(--navy-soft);
+}
+
+.btn-retry:active {
+  transform: scale(0.98);
+}
+
+/* ══════════════════════════════════════════════
+   STEP DOTS
+   ══════════════════════════════════════════════ */
+.step-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+  animation: fadeUp 0.45s 0.3s ease-out both;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tint-dark);
+  transition: width 0.2s ease, border-radius 0.2s ease, background 0.2s ease;
+}
+
+.step-dot.active {
+  width: 36px;
+  border-radius: 6px;
+  background: var(--navy);
+}
+
+/* ══════════════════════════════════════════════
+   INACTIVITY WARNING OVERLAY
+   ══════════════════════════════════════════════ */
+.inactivity-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 43, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.inactivity-overlay[hidden] {
+  display: none !important;
+}
+
+.inactivity-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 56px 48px;
+  text-align: center;
+  max-width: 620px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+}
+
+.inactivity-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.inactivity-body {
+  font-size: 22px;
+  color: var(--navy-soft);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.btn--inactivity {
+  width: 100%;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 600;
+  padding: 20px 44px;
+  min-height: 96px;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn--inactivity:hover  { background: var(--gold); color: var(--navy); }
+.btn--inactivity:active { transform: scale(0.98); background: var(--gold); color: var(--navy); }
+
+.btn--inactivity:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

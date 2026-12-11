@@ -1,0 +1,14 @@
+{
+  "URLBlocklist": ["*"],
+  "URLAllowlist": ["@ORIGIN@", "file:///usr/local/share/selfcheckout/waiting.html"],
+  "DeveloperToolsAvailability": 2,
+  "PasswordManagerEnabled": false,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "TranslateEnabled": false,
+  "SpellcheckEnabled": false,
+  "SearchSuggestEnabled": false,
+  "BrowserSignin": 0,
+  "PrintingEnabled": false,
+  "DownloadRestrictions": 3
+}

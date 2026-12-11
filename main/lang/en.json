@@ -1,0 +1,79 @@
+{
+  "lang": {
+    "title": "Self-Checkout",
+    "subtitle": "Select your language · Scegli la lingua"
+  },
+  "exitBar": {
+    "question": "Is your vehicle positioned in front of the exit barrier?",
+    "subtext": "Please make sure you are in the correct position before continuing.",
+    "yes": "Yes, I'm ready",
+    "no": "No, I'll come back later"
+  },
+  "keyBox": {
+    "warning": "Put your yellow key into the designated box",
+    "done": "I've put my key into the box"
+  },
+  "barNotice": {
+    "message": "The exit barrier will close automatically after 30 seconds",
+    "proceed": "Proceed with the checkout"
+  },
+  "gate": {
+    "seconds": "second|seconds",
+    "opening": "Opening the barrier…",
+    "error": "The barrier could not be opened. Please go to the reception."
+  },
+  "match": {
+    "title": "Enter your details",
+    "subtitle": "Type your license plate and key number to find your registration.",
+    "plateLabel": "License plate",
+    "keyLabel": "Key number",
+    "search": "Search",
+    "searching": "Searching…",
+    "errorPlateEmpty": "Please enter your license plate.",
+    "errorPlateInvalid": "The plate can only contain letters and numbers.",
+    "errorKeyEmpty": "Please enter your key number.",
+    "errorKeyInvalid": "The key number can only contain digits.",
+    "resultTitle": "Match found!",
+    "resultSubtitle": "Please confirm your details.",
+    "back": "Back",
+    "confirm": "Confirm",
+    "ok": "OK",
+    "continue": "Continue",
+    "nomatchTitle": "No match found",
+    "nomatchBody": "No active registration matches this plate and key number. Please check your details or contact reception.",
+    "errorTitle": "Service unavailable",
+    "errorBody": "The kiosk cannot reach the system right now. Please go to the reception for help.",
+    "redirecting": "Redirecting in",
+    "retry": "Try again",
+    "infoName": "Name",
+    "infoPlate": "License plate",
+    "infoKey": "Key number",
+    "infoPitch": "Pitch",
+    "infoArrival": "Arrival",
+    "infoDeparture": "Departure",
+    "infoGuests": "Guests",
+    "infoCategory": "Category",
+    "infoElectricity": "Electricity",
+    "infoHasCar": "Extra car/trailer",
+    "infoDuration": "Length of stay",
+    "billStay": "Stay",
+    "billCar": "Extra car/trailer",
+    "billPower": "Electricity",
+    "billBase": "Base rate",
+    "billExtra": "Extra hours",
+    "unitDay": "day|days",
+    "unitHour": "hour|hours",
+    "unitMinute": "minute|minutes",
+    "infoTotal": "Bill total",
+    "infoPaid": "Already paid",
+    "infoDue": "Amount due",
+    "payAlert": "You have an outstanding balance. Please go to the reception to settle your bill.",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "inactivity": {
+    "warning": "Are you still there?",
+    "body": "The session will reset in a few seconds.",
+    "continue": "Continue"
+  }
+}
